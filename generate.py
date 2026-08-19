@@ -1,14 +1,6 @@
 from transformers import GPT2Tokenizer, GPT2LMHeadModel
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 MODEL_PATH = "./gpt2-finetuned"
-
-# ============================================================
-# LOAD FINE-TUNED MODEL
-# ============================================================
 
 print("=" * 60)
 print("GPT-2 TEXT GENERATION")
@@ -28,9 +20,6 @@ model = GPT2LMHeadModel.from_pretrained(
 
 print("Model loaded successfully!")
 
-# ============================================================
-# GENERATE TEXT
-# ============================================================
 
 while True:
 
