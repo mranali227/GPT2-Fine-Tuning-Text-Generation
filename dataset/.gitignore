@@ -1,0 +1,56 @@
+# Python virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Hugging Face cache
+.cache/
+huggingface/
+**/.cache/
+
+# Training outputs
+outputs/
+results/
+runs/
+logs/
+
+# Model checkpoints
+checkpoint-*/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# TensorBoard
+tensorboard/
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Large datasets
+*.zip
+*.tar

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Hugging Face cache
+.cache/
+huggingface/
+
+# Training outputs
+outputs/
+results/
+runs/
+logs/
+
+# GPT-2 trained model and checkpoints
+gpt2-finetuned/
+checkpoint-*/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
