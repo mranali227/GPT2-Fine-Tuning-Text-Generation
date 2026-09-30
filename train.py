@@ -7,9 +7,6 @@ from transformers import (
     Trainer
 )
 
-# ============================================================
-# 1. CONFIGURATION
-# ============================================================
 
 MODEL_NAME = "gpt2"
 DATASET_PATH = "dataset/custom_data.txt"
@@ -19,23 +16,18 @@ print("=" * 60)
 print("GPT-2 CUSTOM TEXT GENERATION")
 print("=" * 60)
 
-# ============================================================
-# 2. LOAD GPT-2 TOKENIZER AND MODEL
-# ============================================================
 
 print("\n[1/7] Loading GPT-2 model...")
 
 tokenizer = GPT2Tokenizer.from_pretrained(MODEL_NAME)
 model = GPT2LMHeadModel.from_pretrained(MODEL_NAME)
 
-# GPT-2 does not have a padding token by default
+
 tokenizer.pad_token = tokenizer.eos_token
 
 print("GPT-2 loaded successfully!")
 
-# ============================================================
-# 3. LOAD CUSTOM DATASET
-# ============================================================
+
 
 print("\n[2/7] Loading custom dataset...")
 
@@ -49,9 +41,6 @@ dataset = load_dataset(
 print("Original dataset:")
 print(dataset)
 
-# ============================================================
-# 4. REMOVE EMPTY DATASET ENTRIES
-# ============================================================
 
 print("\n[3/7] Removing empty lines...")
 
@@ -62,9 +51,7 @@ dataset = dataset.filter(
 print("Cleaned dataset:")
 print(dataset)
 
-# ============================================================
-# 5. TOKENIZE DATASET
-# ============================================================
+
 
 print("\n[4/7] Tokenizing dataset...")
 
@@ -84,9 +71,7 @@ tokenized_dataset = dataset.map(
 
 print("Tokenization completed successfully!")
 
-# ============================================================
-# 6. DATA COLLATOR
-# ============================================================
+
 
 print("\n[5/7] Preparing data collator...")
 
@@ -97,9 +82,7 @@ data_collator = DataCollatorForLanguageModeling(
 
 print("Data collator ready!")
 
-# ============================================================
-# 7. TRAINING CONFIGURATION
-# ============================================================
+
 
 print("\n[6/7] Configuring training...")
 
@@ -123,9 +106,7 @@ training_args = TrainingArguments(
     report_to="none"
 )
 
-# ============================================================
-# CREATE TRAINER
-# ============================================================
+
 
 trainer = Trainer(
     model=model,
@@ -134,18 +115,14 @@ trainer = Trainer(
     data_collator=data_collator
 )
 
-# ============================================================
-# START TRAINING
-# ============================================================
+
 
 print("\n[7/7] Starting GPT-2 fine-tuning...")
 print("=" * 60)
 
 trainer.train()
 
-# ============================================================
-# SAVE MODEL
-# ============================================================
+
 
 print("\nSaving fine-tuned model...")
 
